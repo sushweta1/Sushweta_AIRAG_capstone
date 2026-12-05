@@ -607,3 +607,218 @@ GitHub integration completed successfully.
 - Final automated verification: 74/74 tests passed
 
 Week 10 is complete and integrated into the main capstone repository.
+
+---
+
+## Week 11 — RAG Evaluation and Performance Metrics
+
+### Objective
+
+Establish a structured evaluation framework for measuring retrieval
+quality, generation quality, task success, operational performance,
+cache effectiveness and regression thresholds.
+
+### Connection to Previous Weeks
+
+- Week 6: End-to-end RAG pipeline and evaluation.
+- Week 7: Vector search and retrieval experiments.
+- Week 8: Document ingestion, metadata and privacy.
+- Week 9: Hybrid retrieval, reranking and query rewriting.
+- Week 10: Semantic caching and knowledge lifecycle.
+- Week 11: Systematic evaluation of RAG quality and performance.
+
+The original Week 11 lab was executed independently of the custom
+Week 10 capstone pipeline. Direct integration remains pending.
+
+### Activities Completed
+
+- Golden dataset creation and validation.
+- Offline execution of both evaluation notebooks.
+- Four RAG quality metrics evaluated.
+- Seeded retrieval and generation failure analysis.
+- LLM-as-judge scoring demonstration.
+- Eight-KPI dashboard generation.
+- Cache-hit and cache-miss performance comparison.
+- SQLite persistence of operational metrics.
+- Quality regression threshold evaluation.
+- Machine-readable baseline evidence creation.
+- Automated baseline evidence verification.
+- Architecture decisions and evaluation runbook documentation.
+
+### Evaluation Metadata
+
+| Parameter | Value |
+|---|---|
+| Run label | wk11-baseline |
+| KB version | v2.w10 |
+| Evaluation mode | offline-proxy |
+| Golden questions | 20 |
+| Happy-path questions | 14 |
+| Harder questions | 4 |
+| Edge cases | 2 |
+
+### RAG Quality Metrics
+
+| Metric | Actual | Threshold | Result |
+|---|---:|---:|---|
+| Faithfulness | 0.925 | 0.850 | PASS |
+| Answer relevance | 0.731 | 0.850 | FAIL |
+| Context precision | 0.667 | 0.750 | FAIL |
+| Context recall | 0.944 | 0.800 | PASS |
+
+Overall quality regression gates: 2/4 passed.
+
+Answer relevance and context precision require further improvement.
+
+### Eight-KPI Dashboard
+
+| KPI | Result |
+|---|---:|
+| Task success rate | 80% |
+| Grounded response rate | 92.52% |
+| Hallucination rate proxy | 7.48% |
+| Retrieval hit rate | 66.67% |
+| Tool success rate | N/A |
+| Average cost/query | USD 0.000171 |
+| P50 latency | 184 ms |
+| P95 latency | 785 ms |
+| Escalation rate | N/A |
+
+Tool success and escalation are not applicable to this lab.
+
+### Cache Performance
+
+| Metric | Cache hit | Cache miss |
+|---|---:|---:|
+| Query count | 13 | 7 |
+| Accuracy | 84.62% | 71.43% |
+| Average latency (ms) | 184 | 785 |
+| Average cost/query (USD) | 0.000041 | 0.000412 |
+
+Overall cache-hit rate: 65%.
+
+Within the controlled offline simulation, cache hits demonstrated
+approximately 76.6% lower latency and 90% lower recorded cost.
+
+These are simulated results, not measured production performance.
+
+### Operational Metrics Persistence
+
+- SQLite integrity check: OK.
+- Persisted evaluation records: 20.
+- Unique golden question IDs: 20.
+- Average latency: 394.35 ms.
+- Total recorded cost: USD 0.003417.
+- Composite primary key: run_label and golden_id.
+
+Per-question quality metrics are not persisted in the original
+SQLite database.
+
+### Seeded Failure Analysis
+
+| Golden ID | Faithfulness | Failure category |
+|---|---:|---|
+| g005 | 0.318 | Retrieval miss |
+| g015 | 0.556 | Multi-hop retrieval miss |
+| g019 | 0.630 | Unsupported answer instead of abstention |
+
+### Judge Evaluation Learning
+
+- Good response: mean score 3.00, task success True.
+- Bad response: mean score 3.33, task success False.
+
+A higher aggregate judge score does not necessarily indicate
+successful task completion.
+
+Critical correctness and grounding requirements should be enforced
+independently of aggregate scoring.
+
+### Proposed Architecture Decisions
+
+1. Evaluate retrieval and generation quality separately.
+2. Combine offline regression evaluation with live evaluation.
+3. Enforce explicit quality gates for critical metrics.
+4. Version evaluation evidence by run and knowledge-base version.
+5. Evaluate cache accuracy alongside latency and cost.
+6. Introduce evidence-sufficiency and abstention controls.
+7. Separate evidence integrity verification from RAG quality gates.
+
+These decisions are proposals for capstone adoption, not claims
+of completed production implementation.
+
+### Verification Results
+
+| Verification | Result |
+|---|---|
+| Notebook 1 execution | 10/10 cells |
+| Notebook 2 execution | 12/12 cells |
+| Notebook execution errors | 0 |
+| SQLite integrity | OK |
+| Baseline JSON validation | PASS |
+| Automated evidence verification | 56/56 PASS |
+| Failed evidence verification checks | 0 |
+| RAG quality regression gates | 2/4 PASS |
+
+Successful evidence verification confirms the internal consistency
+of the recorded baseline, not live RAG performance.
+
+### Repository Deliverables
+
+- week11/.gitignore
+- week11/README.md
+- week11/docs/kpi/wk11-snapshot.md
+- week11/docs/adr/ADR-001-week11-evaluation.md
+- week11/docs/runbooks/week11-evaluation.md
+- week11/evidence/wk11-baseline.json
+- week11/evidence/verification-report.md
+- week11/scripts/verify_w11.py
+
+Verification command:
+
+    python week11/scripts/verify_w11.py
+
+### Security and Publication Scope
+
+A preliminary pattern-based sensitive-data scan was performed.
+
+No matches were found for the tested credential patterns.
+Potential email and phone matches were identified but not
+individually classified.
+
+Original trainer notebooks, golden datasets, assignment solutions
+and raw databases are excluded pending publication approval.
+
+### Identified Gaps and Future Work
+
+- Validate live RAGAS evaluation.
+- Validate live LLM-as-judge behavior.
+- Integrate evaluation with the actual Week 10 capstone pipeline.
+- Improve answer relevance and context precision.
+- Persist answer-quality metrics alongside operational metrics.
+- Expand golden dataset coverage.
+- Evaluate evidence-sufficiency and abstention controls.
+- Establish automated regression comparisons across KB versions.
+- Extend evaluation to tool success in Week 13.
+- Extend evaluation to escalation and human-in-the-loop workflows.
+
+### Completion Status
+
+| Activity | Status |
+|---|---|
+| Offline lab execution | Complete |
+| Operational KPI verification | Complete |
+| Quality KPI verification | Complete |
+| Baseline evidence creation | Complete |
+| Automated evidence verification | Complete |
+| Architecture documentation | Complete |
+| Evaluation runbook | Complete |
+| Consolidated history update | Complete |
+| Live RAGAS evaluation | Pending |
+| Live LLM judge validation | Pending |
+| Week 10 pipeline integration | Pending |
+| All quality gates passing | Not achieved |
+| GitHub publication | Pending |
+| Pull request merge | Pending |
+
+Week 11 offline lab and evaluation documentation are complete.
+GitHub publication and pull request merge remain pending.
