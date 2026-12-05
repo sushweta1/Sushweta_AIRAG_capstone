@@ -1,0 +1,130 @@
+{
+  "week": 11,
+  "title": "RAG Evaluation and Performance Metrics",
+  "run_label": "wk11-baseline",
+  "kb_version": "v2.w10",
+  "evaluation_mode": "offline-proxy",
+  "dataset": {
+    "total_questions": 20,
+    "happy_path": 14,
+    "harder": 4,
+    "edge": 2
+  },
+  "quality_metrics": {
+    "faithfulness": 0.925,
+    "answer_relevance": 0.731,
+    "context_precision": 0.667,
+    "context_recall": 0.944
+  },
+  "regression_gates": {
+    "faithfulness": {
+      "actual": 0.925,
+      "threshold": 0.85,
+      "passed": true
+    },
+    "answer_relevance": {
+      "actual": 0.731,
+      "threshold": 0.85,
+      "passed": false
+    },
+    "context_precision": {
+      "actual": 0.667,
+      "threshold": 0.75,
+      "passed": false
+    },
+    "context_recall": {
+      "actual": 0.944,
+      "threshold": 0.80,
+      "passed": true
+    }
+  },
+  "kpi_dashboard": {
+    "task_success_rate": 0.8,
+    "grounded_response_rate": 0.9252,
+    "hallucination_rate_proxy": 0.0748,
+    "retrieval_hit_rate": 0.6667,
+    "tool_success_rate": null,
+    "cost_per_query_usd": 0.000171,
+    "latency_p50_ms": 184,
+    "latency_p95_ms": 785,
+    "escalation_rate": null
+  },
+  "cache_performance": {
+    "cache_hits": 13,
+    "cache_misses": 7,
+    "cache_hit_rate": 0.65,
+    "cache_hit_accuracy": 0.8462,
+    "cache_miss_accuracy": 0.7143,
+    "cache_hit_avg_latency_ms": 184,
+    "cache_miss_avg_latency_ms": 785,
+    "cache_hit_avg_cost_usd": 0.000041,
+    "cache_miss_avg_cost_usd": 0.000412
+  },
+  "operational_metrics": {
+    "persisted_records": 20,
+    "unique_golden_questions": 20,
+    "average_latency_ms": 394.35,
+    "minimum_latency_ms": 184,
+    "maximum_latency_ms": 785,
+    "total_cost_usd": 0.003417,
+    "average_cost_per_query_usd": 0.000171,
+    "sqlite_integrity": "ok"
+  },
+  "seeded_failures": [
+    {
+      "golden_id": "g005",
+      "faithfulness": 0.318,
+      "failure_type": "retrieval_miss"
+    },
+    {
+      "golden_id": "g015",
+      "faithfulness": 0.556,
+      "failure_type": "multi_hop_retrieval_miss"
+    },
+    {
+      "golden_id": "g019",
+      "faithfulness": 0.630,
+      "failure_type": "unsupported_answer_expected_abstention"
+    }
+  ],
+  "judge_demonstration": {
+    "good_response": {
+      "mean_score": 3.0,
+      "task_success": true
+    },
+    "bad_response": {
+      "mean_score": 3.33,
+      "task_success": false
+    }
+  },
+  "execution_verification": {
+    "notebook_1": {
+      "code_cells": 10,
+      "executed_cells": 10,
+      "errors": 0
+    },
+    "notebook_2": {
+      "code_cells": 12,
+      "executed_cells": 12,
+      "errors": 0
+    }
+  },
+  "completion_status": {
+    "offline_lab_completed": true,
+    "operational_metrics_verified": true,
+    "quality_metrics_verified": true,
+    "all_regression_gates_passed": false,
+    "live_ragas_validated": false,
+    "live_llm_judge_validated": false,
+    "week10_capstone_integration_validated": false
+  },
+  "limitations": [
+    "Quality metrics are offline proxies, not live RAGAS measurements.",
+    "Latency and cost values represent controlled offline simulation.",
+    "Quality metrics are not persisted in the original SQLite database.",
+    "Golden dataset contains only 20 questions.",
+    "Answer relevance and context precision fail regression thresholds.",
+    "Tool success and escalation metrics are not applicable in this lab.",
+    "Original trainer materials are excluded pending publication approval."
+  ]
+}

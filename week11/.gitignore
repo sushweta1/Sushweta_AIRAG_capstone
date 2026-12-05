@@ -1,0 +1,32 @@
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Original trainer materials pending publication approval
+notebooks/
+golden_set/
+raw/
+trainer_materials/
+
+# Temporary evaluation outputs
+outputs/
+logs/
